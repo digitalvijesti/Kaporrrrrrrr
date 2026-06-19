@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Isplate podsticaja proizvođačima struje — 2015–2025</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#081619;
+    --bg-panel:#0E2227;
+    --bg-panel-2:#122B31;
+    --line:rgba(243,247,246,.09);
+    --line-strong:rgba(243,247,246,.16);
+    --amber:#F5A93C;
+    --amber-soft:rgba(245,169,60,.16);
+    --cyan:#34D1C4;
+    --cyan-soft:rgba(52,209,196,.14);
+    --red:#EF6356;
+    --red-soft:rgba(239,99,86,.14);
+    --text:#F3F7F6;
+    --text-2:#9CB4B8;
+    --text-3:#5E777B;
+    --display:'Space Grotesk',sans-serif;
+    --body:'Inter',sans-serif;
+    --mono:'JetBrains Mono',monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg-deep);
+    color:var(--text);
+    font-family:var(--body);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+
+  /* decorative background grid */
+  .bg-grid{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:42px 42px;
+    -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%, #000 0%, transparent 75%);
+            mask-image:radial-gradient(ellipse 90% 60% at 50% 0%, #000 0%, transparent 75%);
+    opacity:.55;
+  }
+
+  .wrap{
+    position:relative;
+    z-index:1;
+    max-width:760px;
+    margin:0 auto;
+    padding:0 22px 60px;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:48px 0 36px;
+    text-align:center;
+  }
+  .eyebrow{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    font-family:var(--mono);
+    font-size:11.5px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--cyan);
+    margin-bottom:22px;
+  }
+  .eyebrow .dot{width:4px;height:4px;border-radius:50%;background:var(--text-3);}
+  .icon-row{display:flex;gap:8px;align-items:center;}
+  .icon-row svg{display:block;}
+
+  h1{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(28px,6.2vw,42px);
+    line-height:1.16;
+    margin:0 0 32px;
+    letter-spacing:-0.01em;
+  }
+  .hero-sub{
+    font-size:clamp(14px,3vw,16.5px);
+    color:var(--text-2);
+    max-width:480px;
+    margin:0 auto 34px;
+  }
+  .hero-sub b{color:var(--text);font-weight:600;}
+
+  .wave-box{
+    position:relative;
+    margin:0 -8px 30px;
+    height:150px;
+  }
+  .wave-box svg{width:100%;height:100%;display:block;overflow:visible;}
+  .wave-line{
+    fill:none;
+    stroke:var(--amber);
+    stroke-width:2.5;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    filter:drop-shadow(0 0 6px rgba(245,169,60,.55));
+    stroke-dasharray:1900;
+    stroke-dashoffset:1900;
+    transition:stroke-dashoffset 1.8s cubic-bezier(.16,.8,.3,1);
+  }
+  .wave-box.in-view .wave-line{stroke-dashoffset:0;}
+  .wave-fill{opacity:0;transition:opacity 1.2s ease 1.2s;}
+  .wave-box.in-view .wave-fill{opacity:1;}
+
+  .total-block{
+    border:1px solid var(--line-strong);
+    background:linear-gradient(180deg,var(--bg-panel),var(--bg-panel-2));
+    border-radius:18px;
+    padding:26px 20px 24px;
+  }
+  .total-label{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--text-2);
+    margin-bottom:10px;
+  }
+  .total-number{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(32px,9vw,54px);
+    color:var(--amber);
+    letter-spacing:-0.01em;
+    line-height:1;
+  }
+  .total-number sup{
+    font-size:.4em;
+    font-weight:600;
+    margin-left:4px;
+    color:var(--text-2);
+  }
+  .total-foot{
+    margin-top:10px;
+    font-size:12.5px;
+    color:var(--text-3);
+    font-family:var(--mono);
+  }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section{padding:46px 0;border-top:1px solid var(--line);}
+  .section-head{margin-bottom:22px;}
+  .section-eyebrow{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--cyan);
+    margin-bottom:8px;
+  }
+  .section-title{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(20px,4.4vw,26px);
+    letter-spacing:-0.01em;
+  }
+
+  /* ---------- STATS ---------- */
+  .stats-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+  }
+  .stat-card{
+    border:1px solid var(--line-strong);
+    background:var(--bg-panel);
+    border-radius:14px;
+    padding:18px 16px;
+    opacity:0;
+    transform:translateY(14px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .stat-card.in-view{opacity:1;transform:translateY(0);}
+  .stat-icon{margin-bottom:10px;opacity:.9;}
+  .stat-label{
+    font-family:var(--mono);
+    font-size:10.5px;
+    letter-spacing:.07em;
+    text-transform:uppercase;
+    color:var(--text-2);
+    margin-bottom:8px;
+  }
+  .stat-value{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(18px,4.6vw,23px);
+    line-height:1.15;
+  }
+  .stat-card.amber .stat-value{color:var(--amber);}
+  .stat-card.cyan .stat-value{color:var(--cyan);}
+  .stat-card.red .stat-value{color:var(--red);}
+  .stat-sub{
+    margin-top:6px;
+    font-size:12.5px;
+    color:var(--text-3);
+  }
+
+  /* ---------- CHART ---------- */
+  .chart-toolbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:18px;
+    flex-wrap:wrap;
+  }
+  .toggle{
+    display:inline-flex;
+    border:1px solid var(--line-strong);
+    border-radius:999px;
+    padding:3px;
+    background:var(--bg-panel);
+  }
+  .toggle button{
+    appearance:none;
+    border:none;
+    background:transparent;
+    color:var(--text-2);
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.03em;
+    padding:7px 14px;
+    border-radius:999px;
+    cursor:pointer;
+    transition:background .25s ease,color .25s ease;
+  }
+  .toggle button.active{background:var(--amber);color:#1A1206;font-weight:600;}
+  .toggle button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;}
+
+  .legend-mini{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--text-3);
+  }
+
+  .chart-card{
+    border:1px solid var(--line-strong);
+    background:var(--bg-panel);
+    border-radius:16px;
+    padding:20px 14px 10px;
+    position:relative;
+  }
+  .chart-area{
+    position:relative;
+    display:flex;
+    align-items:flex-end;
+    gap:6px;
+    height:clamp(190px,38vw,260px);
+    padding-top:34px;
+  }
+  .bar-col{
+    flex:1 1 0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-end;
+    height:100%;
+    cursor:pointer;
+    outline:none;
+    position:relative;
+  }
+  .bar-tag{
+    font-family:var(--mono);
+    font-size:9.5px;
+    color:var(--text-2);
+    margin-bottom:6px;
+    white-space:nowrap;
+    transition:color .2s ease;
+  }
+  .bar-wrap{
+    width:100%;
+    flex:1;
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+  }
+  .bar{
+    width:62%;
+    min-width:8px;
+    border-radius:4px 4px 2px 2px;
+    background:linear-gradient(180deg,var(--cyan),rgba(52,209,196,.35));
+    height:0%;
+    transition:height 1s cubic-bezier(.16,.8,.3,1), background .25s ease, box-shadow .25s ease;
+  }
+  .bar-col:hover .bar,
+  .bar-col:focus-visible .bar{
+    box-shadow:0 0 14px rgba(52,209,196,.55);
+  }
+  .bar-col.peak .bar{
+    background:linear-gradient(180deg,var(--amber),rgba(245,169,60,.4));
+  }
+  .bar-col.peak:hover .bar,
+  .bar-col.peak:focus-visible .bar{
+    box-shadow:0 0 16px rgba(245,169,60,.65);
+  }
+  .bar-col.drop .bar{
+    background:linear-gradient(180deg,var(--red),rgba(239,99,86,.4));
+  }
+  .bar-year{
+    font-family:var(--mono);
+    font-size:10.5px;
+    color:var(--text-3);
+    margin-top:8px;
+  }
+  .bar-col.peak .bar-year{color:var(--amber);}
+  .bar-col.drop .bar-year{color:var(--red);}
+
+  .badge-pin{
+    position:absolute;
+    top:-30px;
+    left:50%;
+    transform:translateX(-50%);
+    font-family:var(--mono);
+    font-size:9px;
+    letter-spacing:.06em;
+    color:#1A1206;
+    background:var(--amber);
+    padding:3px 7px;
+    border-radius:6px;
+    white-space:nowrap;
+    opacity:0;
+    transition:opacity .3s ease .8s;
+  }
+  .chart-area.animated .badge-pin{opacity:1;}
+  .badge-drop{
+    position:absolute;
+    top:-30px;
+    left:50%;
+    transform:translateX(-50%);
+    font-family:var(--mono);
+    font-size:9px;
+    letter-spacing:.04em;
+    color:var(--red);
+    white-space:nowrap;
+    opacity:0;
+    transition:opacity .3s ease .8s;
+  }
+  .chart-area.animated .badge-drop{opacity:1;}
+
+  .tooltip{
+    position:absolute;
+    pointer-events:none;
+    background:#04100F;
+    border:1px solid var(--line-strong);
+    border-radius:10px;
+    padding:8px 11px;
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--text);
+    white-space:nowrap;
+    transform:translate(-50%,-100%);
+    opacity:0;
+    transition:opacity .15s ease, transform .15s ease;
+    z-index:5;
+    box-shadow:0 8px 22px rgba(0,0,0,.45);
+  }
+  .tooltip.show{opacity:1;transform:translate(-50%,-108%);}
+  .tooltip .tt-year{color:var(--text-2);font-size:10.5px;display:block;margin-bottom:2px;}
+  .tooltip .tt-val{color:var(--amber);font-weight:600;}
+
+  .chart-hint{
+    text-align:center;
+    font-size:11.5px;
+    color:var(--text-3);
+    margin:14px 0 6px;
+  }
+
+  /* ---------- PHASES ---------- */
+  .phase-list{display:flex;flex-direction:column;gap:12px;}
+  .phase{
+    display:grid;
+    grid-template-columns:54px 1fr;
+    gap:14px;
+    border:1px solid var(--line-strong);
+    background:var(--bg-panel);
+    border-radius:14px;
+    padding:16px;
+    opacity:0;
+    transform:translateY(14px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .phase.in-view{opacity:1;transform:translateY(0);}
+  .phase-num{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:22px;
+    color:var(--text-3);
+  }
+  .phase.p1 .phase-num{color:var(--cyan);}
+  .phase.p2 .phase-num{color:var(--red);}
+  .phase.p3 .phase-num{color:var(--amber);}
+  .phase-title{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:15.5px;
+    margin-bottom:2px;
+  }
+  .phase-years{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--text-2);
+    margin-bottom:8px;
+  }
+  .phase-text{font-size:13.8px;color:var(--text-2);}
+  .phase-text b{color:var(--text);font-weight:600;}
+
+  /* ---------- TABLE ---------- */
+  .table-toggle{
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    background:var(--bg-panel);
+    border:1px solid var(--line-strong);
+    border-radius:14px;
+    padding:15px 18px;
+    color:var(--text);
+    font-family:var(--body);
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+  }
+  .table-toggle:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;}
+  .table-toggle .chev{
+    transition:transform .3s ease;
+    color:var(--text-2);
+  }
+  .table-toggle.open .chev{transform:rotate(180deg);}
+
+  .table-body{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .5s cubic-bezier(.16,.8,.3,1);
+  }
+  .table-body.open{max-height:620px;}
+  .table-inner{padding-top:12px;overflow-x:auto;}
+  table{width:100%;border-collapse:collapse;min-width:320px;}
+  th,td{
+    text-align:left;
+    padding:10px 12px;
+    font-size:13.5px;
+    border-bottom:1px solid var(--line);
+  }
+  th{
+    font-family:var(--mono);
+    font-size:10.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--text-2);
+    font-weight:500;
+  }
+  td:last-child,th:last-child{text-align:right;font-family:var(--mono);}
+  tr.total-row td{
+    border-top:1px solid var(--line-strong);
+    border-bottom:none;
+    color:var(--amber);
+    font-weight:600;
+    padding-top:13px;
+  }
+  tr.peak-row td:last-child{color:var(--amber);}
+  tr.drop-row td:last-child{color:var(--red);}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding-top:36px;
+    border-top:1px solid var(--line);
+    text-align:center;
+    color:var(--text-3);
+    font-size:12px;
+    line-height:1.7;
+  }
+
+  @media (min-width:600px){
+    .stats-grid{grid-template-columns:repeat(4,1fr);}
+    .phase{grid-template-columns:64px 1fr;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important; scroll-behavior:auto !important;}
+    .wave-line{stroke-dashoffset:0;}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <h1>Isplate podsticaja proizvođačima struje iz malih hidroelektrane, VE i SE</h1>
+
+    <div class="wave-box" id="waveBox">
+      <svg viewBox="0 0 800 170" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#F5A93C" stop-opacity="0.30"/>
+            <stop offset="100%" stop-color="#F5A93C" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path class="wave-fill" d="M0,175.4 L80,163.0 L160,146.7 L240,82.6 L320,91.7 L400,37.4 L480,20.0 L560,137.0 L640,143.8 L720,99.5 L800,115.0 L800,170 L0,170 Z" fill="url(#areaGrad)"/>
+        <path class="wave-line" d="M0,175.4 L80,163.0 L160,146.7 L240,82.6 L320,91.7 L400,37.4 L480,20.0 L560,137.0 L640,143.8 L720,99.5 L800,115.0"/>
+      </svg>
+    </div>
+
+    <div class="total-block">
+      <div class="total-label">Ukupno isplaćeno · 2015–2025.</div>
+      <div class="total-number" id="totalNumber">0<sup>EUR</sup></div>
+      <div class="total-foot">zbir isplata za 11 godina</div>
+    </div>
+  </header>
+
+  <!-- STATS -->
+  <section class="section">
+    <div class="section-head">
+      <div class="section-eyebrow">Ključni brojevi</div>
+      <div class="section-title">Šta priča govori u četiri broja</div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card amber">
+        <div class="stat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F5A93C" stroke-width="2"><path d="M5 19V13M12 19V9M19 19V5"/></svg></div>
+        <div class="stat-label">Najviša isplata</div>
+        <div class="stat-value"><span class="num" data-count="21796396.81" data-decimals="2">0</span> €</div>
+        <div class="stat-sub">2021.</div>
+      </div>
+      <div class="stat-card cyan">
+        <div class="stat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34D1C4" stroke-width="2"><path d="M5 5l14 14M5 19V5h14"/></svg></div>
+        <div class="stat-label">Najniža isplata</div>
+        <div class="stat-value"><span class="num" data-count="624623.96" data-decimals="2">0</span> €</div>
+        <div class="stat-sub">2015. (prva godina)</div>
+      </div>
+      <div class="stat-card cyan">
+        <div class="stat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34D1C4" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></div>
+        <div class="stat-label">Prosječno godišnje</div>
+        <div class="stat-value"><span class="num" data-count="9504650.65" data-decimals="0">0</span> €</div>
+        <div class="stat-sub">2015–2025.</div>
+      </div>
+      <div class="stat-card red">
+        <div class="stat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EF6356" stroke-width="2"><path d="M3 17l6-6 4 4 8-8M21 7v6M21 7h-6"/></svg></div>
+        <div class="stat-label">Pad u 2022.</div>
+        <div class="stat-value">-73%</div>
+        <div class="stat-sub">u odnosu na 2021.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHART -->
+  <section class="section">
+    <div class="section-head">
+      <div class="section-eyebrow">Tok podataka</div>
+      <div class="section-title">Kretanje isplata po godinama</div>
+    </div>
+
+    <div class="chart-toolbar">
+      <div class="toggle" role="group" aria-label="Prikaz grafikona">
+        <button id="btnYearly" class="active" type="button">Godišnje</button>
+        <button id="btnCumulative" type="button">Kumulativno</button>
+      </div>
+      <div class="legend-mini">dodirni / pređi mišem za iznos</div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-area" id="chartArea"></div>
+      <div class="tooltip" id="tooltip"></div>
+    </div>
+    <div class="chart-hint">Iznosi u eurima (EUR) · žuto = najviša isplata · crveno = godina najvećeg pada</div>
+  </section>
+
+  <!-- TABLE -->
+  <section class="section">
+    <div class="section-head">
+      <div class="section-eyebrow">Sirovi podaci</div>
+      <div class="section-title">Tačni iznosi po godinama</div>
+    </div>
+    <button class="table-toggle" id="tableToggle" type="button" aria-expanded="false">
+      <span>Prikaži tabelu sa svim iznosima</span>
+      <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="table-body" id="tableBody">
+      <div class="table-inner">
+        <table>
+          <thead><tr><th>Godina</th><th>Iznos (EUR)</th></tr></thead>
+          <tbody id="tableRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  var data = [
+    {year:2015, amount:624623.96},
+    {year:2016, amount:2299530.51},
+    {year:2017, amount:4524305.12},
+    {year:2018, amount:13270479.09},
+    {year:2019, amount:12028969.64},
+    {year:2020, amount:19425422.09},
+    {year:2021, amount:21796396.81},
+    {year:2022, amount:5857230.63},
+    {year:2023, amount:4917123.52},
+    {year:2024, amount:10957392.16},
+    {year:2025, amount:8849683.63}
+  ];
+  var TOTAL = 104551157.16;
+
+  function fmt(num, decimals){
+    if(decimals === undefined) decimals = 2;
+    return num.toLocaleString('de-DE', {minimumFractionDigits:decimals, maximumFractionDigits:decimals});
+  }
+  function fmtShort(num){
+    var m = num/1000000;
+    return m.toLocaleString('de-DE', {minimumFractionDigits:1, maximumFractionDigits:1}) + 'M €';
+  }
+
+  /* ---- build table ---- */
+  var tbody = document.getElementById('tableRows');
+  data.forEach(function(d){
+    var tr = document.createElement('tr');
+    if(d.year === 2021) tr.className = 'peak-row';
+    if(d.year === 2022) tr.className = 'drop-row';
+    tr.innerHTML = '<td>'+d.year+'.</td><td>'+fmt(d.amount)+' €</td>';
+    tbody.appendChild(tr);
+  });
+  var totalTr = document.createElement('tr');
+  totalTr.className = 'total-row';
+  totalTr.innerHTML = '<td>Ukupno</td><td>'+fmt(TOTAL)+' €</td>';
+  tbody.appendChild(totalTr);
+
+  /* ---- table toggle ---- */
+  var tableToggle = document.getElementById('tableToggle');
+  var tableBody = document.getElementById('tableBody');
+  tableToggle.addEventListener('click', function(){
+    var open = tableBody.classList.toggle('open');
+    tableToggle.classList.toggle('open', open);
+    tableToggle.setAttribute('aria-expanded', open);
+    tableToggle.querySelector('span').textContent = open ? 'Sakrij tabelu' : 'Prikaži tabelu sa svim iznosima';
+  });
+
+  /* ---- chart ---- */
+  var chartArea = document.getElementById('chartArea');
+  var tooltip = document.getElementById('tooltip');
+  var btnYearly = document.getElementById('btnYearly');
+  var btnCumulative = document.getElementById('btnCumulative');
+  var currentMode = 'yearly';
+
+  function getSeries(mode){
+    if(mode === 'cumulative'){
+      var run = 0;
+      return data.map(function(d){
+        run += d.amount;
+        return {year:d.year, amount:run};
+      });
+    }
+    return data;
+  }
+
+  function renderChart(mode, animate){
+    currentMode = mode;
+    var series = getSeries(mode);
+    var max = Math.max.apply(null, series.map(function(d){return d.amount;}));
+    chartArea.classList.remove('animated');
+    chartArea.innerHTML = '';
+
+    series.forEach(function(d, i){
+      var col = document.createElement('div');
+      col.className = 'bar-col';
+      col.tabIndex = 0;
+
+      if(mode === 'yearly' && d.year === 2021) col.classList.add('peak');
+      if(mode === 'yearly' && d.year === 2022) col.classList.add('drop');
+
+      var pct = (d.amount/max*100).toFixed(2);
+
+      var tag = document.createElement('div');
+      tag.className = 'bar-tag';
+      tag.textContent = fmtShort(d.amount);
+      col.appendChild(tag);
+
+      if(mode === 'yearly' && d.year === 2021){
+        var pin = document.createElement('div');
+        pin.className = 'badge-pin';
+        pin.textContent = 'NAJVIŠA';
+        col.appendChild(pin);
+      }
+      if(mode === 'yearly' && d.year === 2022){
+        var db = document.createElement('div');
+        db.className = 'badge-drop';
+        db.textContent = '▼ -73%';
+        col.appendChild(db);
+      }
+
+      var wrap = document.createElement('div');
+      wrap.className = 'bar-wrap';
+      var bar = document.createElement('div');
+      bar.className = 'bar';
+      bar.style.height = '0%';
+      wrap.appendChild(bar);
+      col.appendChild(wrap);
+
+      var yr = document.createElement('div');
+      yr.className = 'bar-year';
+      yr.textContent = "'" + String(d.year).slice(2);
+      col.appendChild(yr);
+
+      var fullLabel = mode === 'cumulative' ? 'kumulativno do ' + d.year + '.' : d.year + '.';
+      col.addEventListener('mouseenter', function(e){ showTip(col, d.year, d.amount, mode); });
+      col.addEventListener('focus', function(e){ showTip(col, d.year, d.amount, mode); });
+      col.addEventListener('mouseleave', hideTip);
+      col.addEventListener('blur', hideTip);
+      col.addEventListener('click', function(){ showTip(col, d.year, d.amount, mode); });
+
+      chartArea.appendChild(col);
+
+      requestAnimationFrame(function(){
+        setTimeout(function(){
+          bar.style.height = pct + '%';
+        }, animate ? i*55 : 0);
+      });
+    });
+
+    setTimeout(function(){ chartArea.classList.add('animated'); }, animate ? 700 : 0);
+  }
+
+  function showTip(col, year, amount, mode){
+    var label = mode === 'cumulative' ? 'Kumulativno do ' + year + '.' : 'Godina ' + year + '.';
+    tooltip.innerHTML = '<span class="tt-year">'+label+'</span><span class="tt-val">'+fmt(amount)+' €</span>';
+    var colRect = col.getBoundingClientRect();
+    var areaRect = chartArea.getBoundingClientRect();
+    var x = colRect.left - areaRect.left + colRect.width/2;
+    var y = col.querySelector('.bar').getBoundingClientRect().top - areaRect.top;
+    tooltip.style.left = x + 'px';
+    tooltip.style.top = y + 'px';
+    tooltip.classList.add('show');
+  }
+  function hideTip(){ tooltip.classList.remove('show'); }
+
+  btnYearly.addEventListener('click', function(){
+    btnYearly.classList.add('active');
+    btnCumulative.classList.remove('active');
+    hideTip();
+    renderChart('yearly', true);
+  });
+  btnCumulative.addEventListener('click', function(){
+    btnCumulative.classList.add('active');
+    btnYearly.classList.remove('active');
+    hideTip();
+    renderChart('cumulative', true);
+  });
+
+  /* ---- count-up numbers ---- */
+  function animateCount(el, target, decimals, duration){
+    var start = 0;
+    var t0 = null;
+    function step(ts){
+      if(!t0) t0 = ts;
+      var p = Math.min((ts - t0)/duration, 1);
+      var eased = 1 - Math.pow(1-p, 3);
+      var val = start + (target-start)*eased;
+      el.firstChild ? (el.childNodes[0].nodeValue = fmt(val, decimals)) : (el.textContent = fmt(val, decimals));
+      if(p < 1) requestAnimationFrame(step);
+      else el.childNodes[0].nodeValue = fmt(target, decimals);
+    }
+    requestAnimationFrame(step);
+  }
+
+  var totalEl = document.getElementById('totalNumber');
+  var totalSup = totalEl.querySelector('sup');
+  totalEl.innerHTML = '0';
+  totalEl.appendChild(totalSup);
+
+  /* ---- scroll reveal ---- */
+  var revealTargets = document.querySelectorAll('.stat-card, .phase');
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('in-view');
+        if(entry.target.classList.contains('stat-card')){
+          var valEl = entry.target.querySelector('.num[data-count]');
+          if(valEl && !valEl.dataset.done){
+            valEl.dataset.done = '1';
+            var target = parseFloat(valEl.getAttribute('data-count'));
+            var dec = parseInt(valEl.getAttribute('data-decimals'), 10);
+            valEl.textContent = '0';
+            animateCount(valEl, target, dec, 1400);
+          }
+        }
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.3});
+  revealTargets.forEach(function(el){ io.observe(el); });
+
+  var waveBox = document.getElementById('waveBox');
+  var ioWave = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        waveBox.classList.add('in-view');
+        animateCount(totalEl, TOTAL, 2, 1800);
+        ioWave.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.4});
+  ioWave.observe(waveBox);
+
+  /* ---- init chart ---- */
+  renderChart('yearly', true);
+
+  window.addEventListener('resize', function(){
+    hideTip();
+  });
+})();
+</script>
+
+</body>
+</html>
